@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install (CPU PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+          pip install -e . --no-deps
+
+      - name: Unit tests
+        run: pytest -q tests
+
+      - name: Notebook smoke test (all student and instructor notebooks, fast mode)
+        env:
+          SEMCOM_FAST: "1"
+        run: pytest --nbmake notebooks instructor/notebooks -q

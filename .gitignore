@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+# Notebooks
+.ipynb_checkpoints/
+# Data and outputs created while running
+data/
+outputs/
+results/
+*.pt
+*.pth
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+# Secrets, just in case
+.env
+*.key

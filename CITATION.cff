@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this lab in teaching or research, please cite it as below."
+title: "Generative AI in Semantic Communications: a practical lab (genai-semantic-comm-lab)"
+type: software
+version: 0.1.0
+date-released: 2026-11-26
+license: MIT
+repository-code: "https://github.com/Molkaat/genai-semantic-comm-lab"
+authors:
+  - name: "Molkaat"
+keywords:
+  - semantic communication
+  - joint source-channel coding
+  - OFDM
+  - power amplifier
+  - teaching
+abstract: "Hands-on notebooks and a small Python package for graduate students: classical vs learned joint source-channel coding, power amplifier nonlinearity, and transmission of semantic tokens."
